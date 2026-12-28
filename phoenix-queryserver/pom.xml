@@ -28,7 +28,7 @@
   <parent>
     <groupId>org.apache.phoenix</groupId>
     <artifactId>phoenix-queryserver-parent</artifactId>
-    <version>6.0.0.7-4.5.0-0</version>
+    <version>6.0.0.8-4.6.0-0-SNAPSHOT</version>
   </parent>
 
   <artifactId>phoenix-queryserver</artifactId>
@@ -115,15 +115,26 @@
               <artifactSet>
                 <includes>
                   <include>org.apache.calcite.avatica:*</include>
+                  <include>com.fasterxml.jackson.core:*</include>
                   <include>org.eclipse.jetty:*</include>
                   <include>javax.servlet:*</include>
                   <include>com.google.guava:guava</include>
                 </includes>
               </artifactSet>
+              <!-- Keep Avatica's protobuf isolation and replace only its embedded Jackson. -->
               <filters>
+                <filter>
+                  <artifact>org.apache.calcite.avatica:avatica</artifact>
+                  <excludes>
+                    <exclude>org/apache/calcite/avatica/shaded/com/fasterxml/jackson/**</exclude>
+                    <exclude>META-INF/versions/*/org/apache/calcite/avatica/shaded/com/fasterxml/jackson/**</exclude>
+                    <exclude>META-INF/services/com.fasterxml.jackson.*</exclude>
+                  </excludes>
+                </filter>
                 <filter>
                   <artifact>*:*</artifact>
                   <excludes>
+                    <exclude>META-INF/versions/*/module-info.class</exclude>
                     <exclude>META-INF/*.SF</exclude>
                     <exclude>META-INF/*.DSA</exclude>
                     <exclude>META-INF/*.RSA</exclude>
@@ -138,6 +149,10 @@
                 </filter>
               </filters>
               <relocations>
+                <relocation>
+                  <pattern>com.fasterxml.jackson</pattern>
+                  <shadedPattern>org.apache.calcite.avatica.shaded.com.fasterxml.jackson</shadedPattern>
+                </relocation>
                 <relocation>
                   <pattern>${javax.servlet.package}</pattern>
                   <shadedPattern>${shaded.package}.${javax.servlet.package}</shadedPattern>
@@ -154,6 +169,11 @@
   </build>
 
   <dependencies>
+    <!-- Package the BOM-managed Jackson family under Avatica's private namespace. -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
     <dependency>
       <groupId>org.apache.hbase</groupId>
       <artifactId>hbase-common</artifactId>

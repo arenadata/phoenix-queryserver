@@ -31,7 +31,7 @@
 
     <groupId>org.apache.phoenix</groupId>
     <artifactId>phoenix-queryserver-parent</artifactId>
-    <version>6.0.0.7-4.5.0-0</version>
+    <version>6.0.0.8-4.6.0-0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Phoenix Query Server Maven Parent Project</name>
 
@@ -84,25 +84,25 @@
         <top.dir>${project.basedir}</top.dir>
         <test.tmp.dir>${project.build.directory}</test.tmp.dir>
 
-        <phoenix.version>5.3.0.2-4.5.0-0</phoenix.version>
+        <phoenix.version>5.3.0.3-4.6.0-0-SNAPSHOT</phoenix.version>
 
         <!-- Hadoop/Hbase Versions -->
-        <hbase.version>2.6.5.3-4.5.0-1</hbase.version>
-        <hadoop.version>3.4.3.3-4.5.0-1</hadoop.version>
+        <hbase.version>2.6.5.4-4.6.0-0-SNAPSHOT</hbase.version>
+        <hadoop.version>3.4.3.4-4.6.0-0-SNAPSHOT</hadoop.version>
         <phoenix.client.artifactid>phoenix-client-embedded-hbase-2.6</phoenix.client.artifactid>
 
         <!-- Dependency versions -->
-        <zookeeper.version>3.9.5.3-4.5.0-2</zookeeper.version>
+        <zookeeper.version>3.9.5.4-4.6.0-0-SNAPSHOT</zookeeper.version>
         <!-- Curator 4.2.0 supports ZK 3.8 runtime, but TestServer fails to start-->
-        <curator.version>5.9.0.3-4.5.0-2</curator.version>
+        <curator.version>5.9.0.4-4.6.0-0-SNAPSHOT</curator.version>
 
         <gson.version>2.10.1</gson.version>
-        <jetty.version>9.4.58.v20250814</jetty.version>
-        <netty-bom.version>4.1.131.Final</netty-bom.version>
+        <jetty.version>9.4.58.1</jetty.version>
+        <netty-bom.version>4.1.142.Final</netty-bom.version>
         <commons-io.version>2.18.0</commons-io.version>
         <sqlline.version>1.9.0</sqlline.version>
         <slf4j.version>1.7.36</slf4j.version>
-        <avatica.version>1.27.0</avatica.version>
+        <avatica.version>1.30.0</avatica.version>
         <servlet.api.version>3.1.0</servlet.api.version>
         <jsr305.version>3.0.0</jsr305.version>
         <log4j2.version>2.25.3</log4j2.version>
@@ -493,6 +493,58 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>org.jline</groupId>
+                <artifactId>jline-builtins</artifactId>
+                <version>3.30.16</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jline</groupId>
+                <artifactId>jline-reader</artifactId>
+                <version>3.30.16</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jline</groupId>
+                <artifactId>jline-style</artifactId>
+                <version>3.30.16</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jline</groupId>
+                <artifactId>jline-terminal</artifactId>
+                <version>3.30.16</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jline</groupId>
+                <artifactId>jline-terminal-jansi</artifactId>
+                <version>3.30.16</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jline</groupId>
+                <artifactId>jline-terminal-jna</artifactId>
+                <version>3.30.16</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>2.22.4</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.client5</groupId>
+                <artifactId>httpclient5</artifactId>
+                <version>5.6.4</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5</artifactId>
+                <version>5.4.4</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5-h2</artifactId>
+                <version>5.4.4</version>
+            </dependency>
+            <dependency>
                 <groupId>org.apache.phoenix</groupId>
                 <artifactId>${phoenix.client.artifactid}</artifactId>
                 <version>${phoenix.version}</version>
@@ -756,7 +808,6 @@
             <dependency>
                 <groupId>sqlline</groupId>
                 <artifactId>sqlline</artifactId>
-                <classifier>jar-with-dependencies</classifier>
                 <version>${sqlline.version}</version>
             </dependency>
             <dependency>
