@@ -89,6 +89,12 @@
   </build>
 
   <dependencies>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+
     <!-- for tests -->
     <dependency>
       <groupId>org.apache.phoenix</groupId>

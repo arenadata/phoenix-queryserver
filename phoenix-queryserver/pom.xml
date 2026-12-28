@@ -78,6 +78,8 @@
             <ignoredUnusedDeclaredDependency>
               org.junit.jupiter:junit-jupiter-engine
             </ignoredUnusedDeclaredDependency>
+            <!-- Shade relocates these classes into Avatica's private Jackson namespace. -->
+            <ignoredUnusedDeclaredDependency>com.fasterxml.jackson.core:jackson-databind</ignoredUnusedDeclaredDependency>
           </ignoredUnusedDeclaredDependencies>
         </configuration>
       </plugin>
